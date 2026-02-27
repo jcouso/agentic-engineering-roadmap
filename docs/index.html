@@ -3,68 +3,204 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Juan — Agentic Engineering Roadmap (90 Days)</title>
+  <title>Juan — 90-Day Agentic Engineering Roadmap</title>
+  <meta name="description" content="A 90-day execution roadmap to master agentic engineering at scale and practical model systems." />
   <style>
-    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 16px;line-height:1.5;color:#0f172a;background:#f8fafc}
-    h1,h2,h3{line-height:1.2}
-    .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:14px 0}
-    .muted{color:#475569}
-    code{background:#eef2ff;padding:2px 6px;border-radius:6px}
-    ul{margin-top:8px}
-    a{color:#1d4ed8;text-decoration:none}
-    a:hover{text-decoration:underline}
+    :root {
+      --bg: #0b1020;
+      --bg2: #111936;
+      --card: #121a33;
+      --text: #e8ecff;
+      --muted: #a8b3d9;
+      --blue: #5ea2ff;
+      --cyan: #57e2ff;
+      --green: #5df4b1;
+      --border: #263056;
+      --shadow: 0 10px 35px rgba(5, 10, 30, .35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 450px at 10% -10%, #20356f66 0%, transparent 55%),
+        radial-gradient(850px 400px at 90% 0%, #116e8f55 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height: 100vh;
+    }
+    .container { width: min(1080px, 92vw); margin: 0 auto; }
+    .nav {
+      padding: 18px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1d2750;
+      position: sticky; top: 0; backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, #0b1020e6, #0b1020bb);
+      z-index: 10;
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    .nav a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 36px; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 6px 12px; border: 1px solid #2e3d76; border-radius: 999px;
+      color: #bdd1ff; font-size: 13px; margin-bottom: 16px;
+      background: #16224a;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -1.1px;
+      max-width: 900px;
+    }
+    .subtitle {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: clamp(16px, 2.1vw, 20px);
+      max-width: 840px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      border: 1px solid #2b3a73;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      background: #16224a;
+      transition: .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #4f66b8; }
+    .btn.primary {
+      background: linear-gradient(135deg, #2d7cff, #3ec5ff);
+      border-color: transparent;
+      color: #081025;
+      box-shadow: 0 12px 25px rgba(67, 148, 255, .35);
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 18px 0 36px; }
+    .card {
+      background: linear-gradient(180deg, #131d3c, #101730);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-value { font-size: 30px; font-weight: 750; }
+    .kpi-label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    .section { padding: 14px 0 8px; }
+    .section h2 { margin: 0 0 10px; font-size: 28px; }
+    .muted { color: var(--muted); }
+
+    .tracks { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #b9ceff;
+      border: 1px solid #33498a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      background: #18264f;
+    }
+
+    .timeline { margin-top: 12px; display: grid; gap: 10px; }
+    .step {
+      border-left: 3px solid #3f62bf;
+      padding: 10px 12px;
+      background: #0f1734;
+      border-radius: 10px;
+    }
+    .step strong { color: #cae0ff; }
+
+    footer {
+      margin: 30px 0 36px;
+      color: var(--muted);
+      border-top: 1px solid #24315c;
+      padding-top: 18px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <h1>Juan — Agentic Engineering + Model Systems Roadmap</h1>
-  <p class="muted">90-day execution plan (Mar–May 2026). Build-first, anti-hype, metrics-driven.</p>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">⚡ Juan Roadmap</div>
+      <nav>
+        <a href="#tracks">Tracks</a>
+        <a href="#plan">Plan</a>
+        <a href="./roadmap.html">Full roadmap</a>
+      </nav>
+    </header>
 
-  <div class="card">
-    <h2>North Star</h2>
-    <ul>
-      <li>3 production-grade multi-agent systems shipped</li>
-      <li>2 model-system projects (fine-tune + eval/serving)</li>
-      <li>12 weekly public artifacts</li>
-      <li>1 paid productized offer</li>
-    </ul>
-  </div>
+    <section class="hero">
+      <span class="eyebrow">Mar–May 2026 • 90 Days • Build-First</span>
+      <h1>Become elite at agentic engineering and model systems without getting wrecked by hype.</h1>
+      <p class="subtitle">
+        This is an execution roadmap, not a reading list. Every week ships something measurable: repo, benchmark, case study, or paid outcome.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="./roadmap.html">Read the full roadmap</a>
+        <a class="btn" href="https://github.com/jcouso/agentic-engineering-roadmap" target="_blank" rel="noopener">Open GitHub repo</a>
+        <a class="btn" href="https://raw.githubusercontent.com/jcouso/agentic-engineering-roadmap/main/ROADMAP.md" target="_blank" rel="noopener">Open raw Markdown</a>
+      </div>
+    </section>
 
-  <div class="card">
-    <h2>Core Tools to Dominate</h2>
-    <p><strong>CLI Power:</strong> tmux, zsh, git, gh, lazygit, neovim, jq, rg, fd, fzf, bat</p>
-    <p><strong>Agent Stack:</strong> Claude Code, Codex, OpenClaw, MCP, eval gates</p>
-    <p><strong>Model Stack:</strong> transformers, trl, unsloth, llama.cpp, vLLM/SGLang, lm-eval-harness</p>
-  </div>
+    <section class="grid kpis">
+      <article class="card"><div class="kpi-value">3</div><div class="kpi-label">Production multi-agent systems</div></article>
+      <article class="card"><div class="kpi-value">2</div><div class="kpi-label">Model projects (fine-tune + serving/eval)</div></article>
+      <article class="card"><div class="kpi-value">12</div><div class="kpi-label">Weekly public artifacts</div></article>
+      <article class="card"><div class="kpi-value">1</div><div class="kpi-label">Paid offer packaged</div></article>
+    </section>
 
-  <div class="card">
-    <h2>Execution Phases</h2>
-    <h3>Phase A (Days 1–30)</h3>
-    <p>Terminal-native workflow + first multi-agent pipeline + local inference baseline.</p>
-    <h3>Phase B (Days 31–60)</h3>
-    <p>Fine-tune small model + build eval harness + model router.</p>
-    <h3>Phase C (Days 61–90)</h3>
-    <p>Productize into repeatable client offer + monitoring + practitioner playbook.</p>
-  </div>
+    <section id="tracks" class="section">
+      <h2>Core tracks</h2>
+      <div class="grid tracks">
+        <article class="card">
+          <span class="tag">Primary</span>
+          <h3>Agentic Engineering at Scale</h3>
+          <p class="muted">Planner/implementer/reviewer architecture, eval gates, memory design, security, observability, orchestration in production.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Secondary</span>
+          <h3>Model Systems</h3>
+          <p class="muted">Fine-tuning with LoRA/QLoRA, local + server inference, benchmark harnesses, and cost/latency/quality routing.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Operating Discipline</span>
+          <h3>CLI Power Workflow</h3>
+          <p class="muted">tmux, lazygit, neovim, gh, jq, rg/fd/fzf, shell automation. Terminal-native work is leverage.</p>
+        </article>
+      </div>
+    </section>
 
-  <div class="card">
-    <h2>Anti-Degradation Rules</h2>
-    <ul>
-      <li>48-hour adoption rule (no day-0 hype)</li>
-      <li>One-in/one-out tool rule</li>
-      <li>Weekly artifact mandatory</li>
-      <li>Metric-first decisions (quality/cost/speed)</li>
-      <li>Max 2 active projects</li>
-    </ul>
-  </div>
+    <section id="plan" class="section">
+      <h2>90-day execution map</h2>
+      <div class="timeline">
+        <div class="step"><strong>Days 1–30:</strong> Terminal workflow upgrade + first real multi-agent pipeline + local model baseline benchmarks.</div>
+        <div class="step"><strong>Days 31–60:</strong> Fine-tune one open model + build eval harness + implement model router.</div>
+        <div class="step"><strong>Days 61–90:</strong> Productize into repeatable offer + add monitoring + publish practitioner playbook.</div>
+      </div>
+    </section>
 
-  <div class="card">
-    <h2>Full Roadmap + Resources</h2>
-    <ul>
-      <li><a href="../ROADMAP.md">ROADMAP.md</a></li>
-      <li><a href="../curriculum/12-week-plan.md">12-week plan</a></li>
-      <li><a href="../foundations/must-know-concepts.md">Must-know concepts</a></li>
-      <li><a href="../resources/verified-github-resources.md">Verified GitHub resources</a></li>
-    </ul>
+    <section class="section">
+      <h2>Anti-degradation rules</h2>
+      <div class="grid tracks">
+        <article class="card"><h3>48-hour filter</h3><p class="muted">No adopting day-0 launches. If it doesn’t survive 48h signal check, skip.</p></article>
+        <article class="card"><h3>One-in, one-out</h3><p class="muted">Adding a tool requires dropping one. Prevent stack bloat.</p></article>
+        <article class="card"><h3>Weekly artifact mandate</h3><p class="muted">If nothing shipped publicly or measurably, the week failed.</p></article>
+      </div>
+    </section>
+
+    <footer>
+      Built for Juan • Last updated: 2026-02-27 • <a href="./roadmap.html">Full roadmap page</a>
+    </footer>
   </div>
 </body>
 </html>

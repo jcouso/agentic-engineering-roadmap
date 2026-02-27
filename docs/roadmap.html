@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Roadmap — Juan</title>
+  <meta name="description" content="Full 90-day roadmap rendered from ROADMAP.md" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #111936;
+      --card: #121a33;
+      --text: #e8ecff;
+      --muted: #a8b3d9;
+      --border: #263056;
+      --link: #7cb0ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+    .wrap { width: min(980px, 92vw); margin: 0 auto; padding: 24px 0 48px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: 1px solid #2b3a73; color: var(--text); text-decoration: none;
+      padding: 10px 14px; border-radius: 10px; background: #16224a; font-weight: 600;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 10px 35px rgba(5,10,30,.35);
+    }
+    .muted { color: var(--muted); }
+
+    /* markdown rendering */
+    #content h1, #content h2, #content h3 { line-height: 1.2; margin-top: 1.5em; }
+    #content h1 { font-size: 2rem; margin-top: 0; }
+    #content h2 { font-size: 1.4rem; border-bottom: 1px solid #2a3767; padding-bottom: .35rem; }
+    #content h3 { font-size: 1.1rem; color: #d5e6ff; }
+    #content p, #content li { color: #d6def8; }
+    #content a { color: var(--link); }
+    #content code { background: #0f1836; border: 1px solid #253362; border-radius: 6px; padding: 2px 6px; }
+    #content pre { background: #0f1836; border: 1px solid #253362; border-radius: 10px; padding: 14px; overflow: auto; }
+    #content table { width: 100%; border-collapse: collapse; display: block; overflow: auto; }
+    #content th, #content td { border: 1px solid #2b3868; padding: 8px 10px; }
+    #content blockquote { border-left: 3px solid #4465bf; margin: 0; padding-left: 12px; color: #bbcbef; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div>
+        <strong>Full roadmap</strong>
+        <div class="muted">Rendered from ROADMAP.md</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn" href="./">← Back</a>
+        <a class="btn" href="https://github.com/jcouso/agentic-engineering-roadmap" target="_blank" rel="noopener">GitHub repo</a>
+        <a class="btn" href="https://raw.githubusercontent.com/jcouso/agentic-engineering-roadmap/main/ROADMAP.md" target="_blank" rel="noopener">Raw markdown</a>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div id="status" class="muted">Loading roadmap...</div>
+      <article id="content" style="display:none"></article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    async function loadRoadmap() {
+      const status = document.getElementById('status');
+      const content = document.getElementById('content');
+      const candidates = [
+        '../ROADMAP.md',
+        'https://raw.githubusercontent.com/jcouso/agentic-engineering-roadmap/main/ROADMAP.md'
+      ];
+
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const md = await res.text();
+          content.innerHTML = marked.parse(md);
+          status.style.display = 'none';
+          content.style.display = 'block';
+          return;
+        } catch (e) {}
+      }
+
+      status.innerHTML = 'Could not load ROADMAP.md automatically. Use <a href="https://raw.githubusercontent.com/jcouso/agentic-engineering-roadmap/main/ROADMAP.md" target="_blank" rel="noopener">raw markdown</a>.';
+    }
+
+    loadRoadmap();
+  </script>
+</body>
+</html>
